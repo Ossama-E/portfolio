@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
+// Check if device is mobile
+const isMobile = () => window.innerWidth <= 768;
+
 const DraggableWindow = ({
   id,
   title,
@@ -17,6 +20,9 @@ const DraggableWindow = ({
   glitchy = false
 }) => {
   const [position, setPosition] = useState(() => {
+    // On mobile, position doesn't matter as CSS handles fullscreen
+    if (isMobile()) return { x: 0, y: 0 };
+
     const x = defaultPos.x === 'center'
       ? Math.max(50, (window.innerWidth - defaultSize.width) / 2)
       : defaultPos.x;
@@ -29,7 +35,15 @@ const DraggableWindow = ({
   const [isMaximized, setIsMaximized] = useState(false);
   const [isGlitching, setIsGlitching] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
+  const [mobile, setMobile] = useState(isMobile);
   const resizeRef = useRef(null);
+
+  // Listen for resize to update mobile state
+  useEffect(() => {
+    const handleResize = () => setMobile(isMobile());
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     if (!glitchy) return;
@@ -79,27 +93,32 @@ const DraggableWindow = ({
     isResizing && 'resizing'
   ].filter(Boolean).join(' ');
 
+  // On mobile, CSS handles all positioning/sizing
+  const mobileStyles = mobile ? { zIndex } : {
+    x: isMaximized ? 0 : position.x,
+    y: isMaximized ? 0 : position.y,
+    width: isMaximized ? '100%' : size.width,
+    height: isMaximized ? 'auto' : size.height,
+    zIndex,
+    touchAction: 'none'
+  };
+
   return (
     <motion.div
       className={windowClass}
       role="dialog"
       aria-label={`${title} window`}
-      initial={{ scale: 0, opacity: 0 }}
+      initial={{ scale: 0.95, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      exit={{ scale: 0, opacity: 0 }}
-      drag={!isMaximized && !isResizing}
+      exit={{ scale: 0.95, opacity: 0 }}
+      drag={!mobile && !isMaximized && !isResizing}
       dragMomentum={false}
       onMouseDown={() => onFocus(id)}
-      style={{
-        x: isMaximized ? 0 : position.x,
-        y: isMaximized ? 0 : position.y,
-        width: isMaximized ? '100%' : size.width,
-        height: isMaximized ? 'auto' : size.height,
-        zIndex,
-        touchAction: 'none'
-      }}
+      style={mobileStyles}
       onDragEnd={(_, info) => {
-        setPosition({ x: position.x + info.offset.x, y: position.y + info.offset.y });
+        if (!mobile) {
+          setPosition({ x: position.x + info.offset.x, y: position.y + info.offset.y });
+        }
       }}
     >
       <div className="window-header">
@@ -110,15 +129,15 @@ const DraggableWindow = ({
           {title}
         </div>
         <div className="window-controls" role="group" aria-label="Window controls">
-          <button className="win-btn minimize" onClick={() => onMinimize(id)} aria-label="Minimize window">─</button>
-          <button className="win-btn maximize" onClick={() => setIsMaximized(!isMaximized)} aria-label={isMaximized ? "Restore window" : "Maximize window"}>□</button>
+          {!mobile && <button className="win-btn minimize" onClick={() => onMinimize(id)} aria-label="Minimize window">─</button>}
+          {!mobile && <button className="win-btn maximize" onClick={() => setIsMaximized(!isMaximized)} aria-label={isMaximized ? "Restore window" : "Maximize window"}>□</button>}
           <button className="win-btn close" onClick={() => onClose(id)} aria-label="Close window">×</button>
         </div>
       </div>
       <div className="window-content">
         {children}
       </div>
-      {!isMaximized && (
+      {!isMaximized && !mobile && (
         <div
           className="resize-handle"
           onMouseDown={handleResizeStart}
