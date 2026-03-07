@@ -1,11 +1,27 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+
+const isMobile = () => window.innerWidth <= 768;
 
 const DesktopIcon = ({ Icon, label, onDoubleClick, style }) => {
   const clickTimeout = useRef(null);
   const clickCount = useRef(0);
+  const [mobile, setMobile] = useState(isMobile);
+
+  useEffect(() => {
+    const handleResize = () => setMobile(isMobile());
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const handleClick = () => {
+    // On mobile, single tap opens the window
+    if (mobile) {
+      onDoubleClick();
+      return;
+    }
+
+    // On desktop, require double-click
     clickCount.current += 1;
 
     if (clickCount.current === 1) {
@@ -22,11 +38,11 @@ const DesktopIcon = ({ Icon, label, onDoubleClick, style }) => {
   return (
     <motion.div
       className="desktop-icon"
-      style={{ ...style, touchAction: 'none' }}
+      style={mobile ? {} : { ...style, touchAction: 'none' }}
       onClick={handleClick}
-      drag
+      drag={!mobile}
       dragMomentum={false}
-      whileHover={{ scale: 1.05 }}
+      whileHover={mobile ? {} : { scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       role="button"
       aria-label={`Open ${label}`}

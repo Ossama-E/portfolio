@@ -157,20 +157,60 @@ const SnakeGame = () => {
       }
     };
 
+    // Touch controls for mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const handleTouchStart = (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    };
+
+    const handleTouchEnd = (e) => {
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+      const dx = touchEndX - touchStartX;
+      const dy = touchEndY - touchStartY;
+
+      // Minimum swipe distance
+      if (Math.abs(dx) < 30 && Math.abs(dy) < 30) return;
+
+      const current = gameRef.current.direction;
+      let newDir;
+
+      if (Math.abs(dx) > Math.abs(dy)) {
+        // Horizontal swipe
+        newDir = dx > 0 ? { x: 1, y: 0 } : { x: -1, y: 0 };
+      } else {
+        // Vertical swipe
+        newDir = dy > 0 ? { x: 0, y: 1 } : { x: 0, y: -1 };
+      }
+
+      if (newDir && (newDir.x !== -current.x || newDir.y !== -current.y)) {
+        gameRef.current.nextDirection = newDir;
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
+    canvas.addEventListener('touchstart', handleTouchStart, { passive: true });
+    canvas.addEventListener('touchend', handleTouchEnd, { passive: true });
 
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener('keydown', handleKeyDown);
+      canvas.removeEventListener('touchstart', handleTouchStart);
+      canvas.removeEventListener('touchend', handleTouchEnd);
     };
   }, [gameStarted, gameOver, initGame]);
+
+  const isMobile = window.innerWidth <= 768;
 
   const renderOverlay = () => {
     if (!gameStarted) {
       return (
         <div className="game-overlay">
           <button onClick={resetGame}>START GAME</button>
-          <p>Use WASD or Arrow Keys</p>
+          <p>{isMobile ? 'Swipe to move' : 'Use WASD or Arrow Keys'}</p>
         </div>
       );
     }

@@ -1437,55 +1437,306 @@ button {
 }
 
 /* ============ RESPONSIVE ============ */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .sticky-note {
+    display: none;
+  }
+
+  .status-widget {
+    display: none;
+  }
+}
+
+/* Mobile */
 @media (max-width: 768px) {
-  .desktop-icons {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  .desktop {
     padding: 10px;
+    padding-bottom: 60px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .desktop-icons {
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 10px 5px;
+    padding-bottom: 20px;
   }
 
   .desktop-icon {
     position: relative !important;
     left: auto !important;
     top: auto !important;
+    padding: 8px;
   }
 
-  .window {
-    min-width: 300px;
-    max-width: 95vw;
+  .icon-image {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
   }
 
-  .about-content,
-  .experience-content,
-  .projects-content {
-    min-width: auto;
+  .icon-label {
+    font-size: 10px;
+    max-width: 70px;
   }
 
-  .about-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .taskbar-windows {
+  .icon-glow {
     display: none;
+  }
+
+  /* Windows - make them nearly fullscreen on mobile */
+  .window {
+    position: fixed !important;
+    left: 5px !important;
+    right: 5px !important;
+    top: 10px !important;
+    bottom: 60px !important;
+    width: calc(100vw - 10px) !important;
+    max-width: none !important;
+    min-width: auto !important;
+    height: auto !important;
+    max-height: calc(100vh - 70px) !important;
+    transform: none !important;
+  }
+
+  .window-header {
+    padding: 8px 12px;
+  }
+
+  .window-title {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .window-content {
+    padding: 15px;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
   }
 
   .resize-handle {
     display: none;
   }
 
-  .sticky-note {
-    top: auto;
-    bottom: 120px;
-    right: 10px;
-    width: 150px;
+  /* Content sections */
+  .about-content,
+  .experience-content,
+  .projects-content,
+  .contact-content {
+    min-width: auto !important;
+    width: 100%;
   }
 
+  .about-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .about-avatar-container {
+    width: 80px;
+    height: 80px;
+  }
+
+  .about-info h2 {
+    font-size: 22px;
+  }
+
+  .about-bio {
+    padding: 12px;
+  }
+
+  .about-bio p {
+    font-size: 13px;
+  }
+
+  .fact-rotator {
+    padding: 12px;
+  }
+
+  .fact-text {
+    font-size: 13px;
+  }
+
+  .skill-tags {
+    gap: 6px;
+  }
+
+  .skill-tag {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  /* Experience */
+  .timeline-item {
+    gap: 10px;
+  }
+
+  .timeline-content {
+    padding: 12px;
+  }
+
+  .exp-header h3 {
+    font-size: 14px;
+  }
+
+  .exp-desc {
+    font-size: 12px;
+  }
+
+  .exp-tech span {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  /* Projects */
+  .project-card {
+    padding: 12px;
+  }
+
+  .project-header h3 {
+    font-size: 14px;
+  }
+
+  .project-card p {
+    font-size: 12px;
+  }
+
+  .project-tech span {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  /* Contact */
+  .contact-link {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .terminal-contact {
+    padding: 12px;
+  }
+
+  .terminal-hint {
+    font-size: 14px;
+  }
+
+  /* Taskbar */
+  .taskbar {
+    height: 50px;
+    padding: 0 8px;
+  }
+
+  .taskbar-windows {
+    display: none;
+  }
+
+  .start-button {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .start-button span:last-child {
+    display: none;
+  }
+
+  .taskbar-tray {
+    padding: 6px 10px;
+    gap: 10px;
+  }
+
+  .tray-time {
+    font-size: 16px;
+  }
+
+  .tray-shortcuts {
+    display: none;
+  }
+
+  /* Start menu */
+  .start-menu {
+    width: calc(100vw - 20px);
+    left: 10px;
+    bottom: 55px;
+  }
+
+  /* Games */
+  .snake-game canvas {
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  .typing-game {
+    min-height: 250px;
+  }
+
+  .command-display {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .typing-input {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+
+  /* Hide sticky notes and status widget on mobile */
+  .sticky-note,
   .status-widget {
     display: none;
+  }
+
+  /* Error popup */
+  .error-popup {
+    width: calc(100vw - 40px);
+    left: 20px !important;
+    right: 20px !important;
+  }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  .desktop-icons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .icon-image {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .icon-label {
+    font-size: 9px;
+  }
+
+  .window-content {
+    padding: 12px;
+  }
+
+  .about-info h2 {
+    font-size: 20px;
+  }
+
+  .skill-tag {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .timeline-marker {
+    width: 10px;
+    height: 10px;
+  }
+
+  .exp-header h3 {
+    font-size: 13px;
   }
 }
 
