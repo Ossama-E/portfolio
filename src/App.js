@@ -37,21 +37,11 @@ const WINDOWS = [
 
 function App() {
   const [booted, setBooted] = useState(false);
-  const [openWindows, setOpenWindows] = useState([]);
+  const [openWindows, setOpenWindows] = useState(['about']);
   const [minimizedWindows, setMinimizedWindows] = useState([]);
-  const [windowOrder, setWindowOrder] = useState([]);
+  const [windowOrder, setWindowOrder] = useState(['about']);
   const [startOpen, setStartOpen] = useState(false);
   const [errors, setErrors] = useState([]);
-
-  // Auto-open About window after boot
-  useEffect(() => {
-    if (booted && openWindows.length === 0) {
-      setTimeout(() => {
-        setOpenWindows(['about']);
-        setWindowOrder(['about']);
-      }, 300);
-    }
-  }, [booted, openWindows.length]);
 
   // Keyboard shortcuts (Ctrl/Cmd + 1-6 to open windows)
   useEffect(() => {
