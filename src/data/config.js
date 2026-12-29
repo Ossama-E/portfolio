@@ -25,8 +25,8 @@ export const BOOT_MESSAGES = [
 ];
 
 export const SKILLS = [
-  'TypeScript', 'React', 'Python', 'C++', 'Java',
-  'Ruby', 'AWS', 'Docker', 'PostgreSQL', 'Node.js'
+  'TypeScript', 'React', 'Next.js', 'Python', 'C++', 'Java',
+  'Ruby', 'AWS', 'Docker', 'PostgreSQL', 'Node.js', 'MCP'
 ];
 
 export const FACTS = [
@@ -56,7 +56,7 @@ export const STATUSES = [
   { label: "Last commit", value: '"fixed bug" (x47)' },
   { label: "Coffee level", value: "Dangerously low" },
   { label: "Dream", value: "Build something impactful" },
-  { label: "Current quest", value: "Building in stealth" },
+  { label: "Current quest", value: "Shipping AI agents" },
   { label: "Tip", value: "Press Ctrl/Cmd + 1-6" },
 ];
 
@@ -105,7 +105,7 @@ export const DESKTOP_ICONS = [
 export const PROFILE = {
   name: 'OSSAMA ELHELALI',
   title: 'CS @ UWaterloo | Software Engineer',
-  location: 'Waterloo, ON',
+  location: 'Toronto, ON',
   email: 'oelhelal@uwaterloo.ca',
   linkedin: 'https://linkedin.com/in/ossamaelhelali',
   github: 'https://github.com/Ossama-E',
