@@ -1,18 +1,34 @@
 export const experiences = [
   {
-    company: 'Stealth Startup',
-    role: 'Software Engineer Intern (Engineer #3)',
-    location: 'New York City, NY',
-    period: 'Dec 2025 - Present',
-    description: 'Building agentic AI infrastructure from the ground up — tool orchestration, streaming inference pipelines, and production-grade LLM systems.',
-    tech: ['Python', 'TypeScript', 'AI/LLM', 'Tool Calling']
+    company: 'Medsender',
+    role: 'Software Engineer, GTM',
+    location: 'Toronto, ON',
+    period: 'Nov 2026 - Present',
+    description: 'Built the AI platform our sales reps use every day to find leads. Built and launched a live call copilot in 4 days that shows reps an answer 1-2 seconds after a customer asks a question.',
+    tech: ['TypeScript', 'React', 'Python', 'PostgreSQL', 'Claude']
   },
   {
-    company: 'MedSender',
-    role: 'Backend Engineer Intern',
+    company: 'Ridgeway',
+    role: 'Founding Engineer (acquired by Chapter)',
+    location: 'San Francisco, CA',
+    period: 'Aug 2026 - Oct 2026',
+    description: "Built failure clustering for AI agents running in production. It groups failed runs into recurring failure modes, so every fix can be tested with evals.",
+    tech: ['AI Agents', 'Clustering', 'Evals']
+  },
+  {
+    company: 'General Context Labs (Spyglass)',
+    role: 'Founding Engineer, promoted from intern in Feb 2026',
     location: 'New York City, NY',
-    period: 'May 2025 - Dec 2025',
-    description: 'Shipped ML pipelines that cut manual work by 70% and hit 99.3% accuracy. Replaced legacy systems, reduced latency 90%+, and built infrastructure handling thousands of daily transactions.',
+    period: 'Dec 2025 - Aug 2026',
+    description: '1 of 2 engineers on an AI ad research tool. Shipped a paid MCP server to 2,000+ Claude, ChatGPT and Cursor users, raised conversion 40% by cutting onboarding from 8 steps to 3, clustered 250K+ reviews on GPUs, and made our slowest query 48x faster.',
+    tech: ['Next.js', 'TypeScript', 'Python', 'SQL', 'MCP', 'Modal']
+  },
+  {
+    company: 'Medsender',
+    role: 'Software Engineer Intern',
+    location: 'Toronto, ON and New York City, NY',
+    period: 'Jan 2025 - Dec 2025',
+    description: 'Raised medical provider matching accuracy from 76% to 99.3%, cut manual document triage by 70%, and built an API that turns thousands of emails a day into webhooks.',
     tech: ['Ruby on Rails', 'Python', 'Redis', 'Elasticsearch', 'Docker']
   },
   {
